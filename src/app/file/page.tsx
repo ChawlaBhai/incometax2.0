@@ -195,7 +195,7 @@ const conversationTree: Record<string, MessageType> = {
     fileAttachment: { name: "Pay Tax Link - ePay", size: "External", type: "link" },
     isActionable: true,
     options: [
-      { id: 'opt_pay_old', label: { en: "Paid via UPI", hi: "UPI के माध्यम से भुगतान किया गया" }, nextNode: 'node_final_success_old' }
+      { id: 'opt_pay_old', label: { en: "Paid via UPI", hi: "UPI के माध्यम से भुगतान किया गया" }, nextNode: 'node_final_success' }
     ]
   },
   node_filing_refund: {
