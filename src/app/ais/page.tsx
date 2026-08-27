@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, Download, Filter, Search, CheckCircle2, AlertTriangle, ArrowRight, Info } from 'lucide-react';
+import { History, Calendar, Download, Filter, Search, CheckCircle2, AlertTriangle, ArrowRight, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { useAppContext } from '@/context/AppContext';
