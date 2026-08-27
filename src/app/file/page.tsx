@@ -299,35 +299,35 @@ export default function AutoITR() {
 
   return (
     <ProtectedRoute>
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8 w-full flex-1 flex flex-col h-[calc(100vh-100px)] min-h-[700px]">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-4 md:py-8 w-full flex-1 flex flex-col h-[calc(100vh-120px)] md:h-[calc(100vh-100px)] min-h-[600px] md:min-h-[700px]">
         
         {/* Header with Pitch Info */}
-        <div className="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="mb-4 md:mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2">
               Auto-ITR Copilot
               <div className="relative inline-block group/info ml-2">
-                <Info className="w-5 h-5 text-itd-orange cursor-pointer" />
-                <div className="absolute hidden group-hover/info:block z-50 w-72 p-3 mt-2 text-xs text-white bg-gray-900 rounded shadow-lg left-0 top-full pointer-events-none">
+                <Info className="w-4 h-4 md:w-5 md:h-5 text-itd-orange cursor-pointer" />
+                <div className="absolute hidden group-hover/info:block z-50 w-64 md:w-72 p-3 mt-2 text-xs text-white bg-gray-900 rounded shadow-lg left-0 top-full pointer-events-none">
                   <strong className="block mb-1">Vision: Financial Inclusion & AI</strong>
                   The majority of rural users are intimidated by complex forms. By linking to their WhatsApp, we can provide a multilingual AI that pre-fills forms based on backend data (AIS/Form16) and files in 1 click, completely bypassing the need for a CA.
                 </div>
               </div>
             </h1>
-            <p className="text-gray-500">Multilingual AI assistant for 1-click filing.</p>
+            <p className="text-sm md:text-base text-gray-500">Multilingual AI assistant for 1-click filing.</p>
           </div>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 md:gap-4 w-full md:w-auto">
             <button 
               onClick={toggleLanguage}
-              className="flex items-center gap-2 bg-blue-50 text-itd-blue px-4 py-2 rounded-lg font-medium hover:bg-blue-100 transition-colors"
+              className="flex-1 md:flex-none justify-center items-center flex gap-1.5 md:gap-2 bg-blue-50 text-itd-blue px-3 py-2 md:px-4 md:py-2 rounded-lg text-xs md:text-sm font-medium hover:bg-blue-100 transition-colors"
             >
-              <Languages className="w-4 h-4" />
+              <Languages className="w-3 h-3 md:w-4 md:h-4" />
               {lang === 'en' ? 'Switch to Hindi (हिंदी)' : 'Switch to English'}
             </button>
             <button 
               onClick={resetChat}
-              className="text-sm font-medium text-gray-500 hover:text-gray-900"
+              className="text-xs md:text-sm font-medium text-gray-500 hover:text-gray-900 whitespace-nowrap"
             >
               Reset Chat
             </button>
@@ -338,15 +338,15 @@ export default function AutoITR() {
         <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col relative">
           
           {/* WhatsApp style header */}
-          <div className="bg-[#1c2b59] p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6 text-[#1c2b59]" />
+          <div className="bg-[#1c2b59] p-3 md:p-4 flex items-center gap-3">
+            <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4 md:w-6 md:h-6 text-[#1c2b59]" />
             </div>
             <div>
-              <div className="text-white font-bold flex items-center gap-1">
-                Income Tax Dept AI <CheckCircle2 className="w-4 h-4 text-green-400" />
+              <div className="text-white font-bold text-sm md:text-base flex items-center gap-1">
+                Income Tax Dept AI <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4 text-green-400" />
               </div>
-              <div className="text-blue-200 text-xs">Official Copilot • Online</div>
+              <div className="text-blue-200 text-[10px] md:text-xs">Official Copilot • Online</div>
             </div>
           </div>
 
@@ -370,14 +370,14 @@ export default function AutoITR() {
                   animate={{ opacity: 1, y: 0 }}
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  <div className={`max-w-[90%] md:max-w-[75%] flex gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className={`max-w-[95%] md:max-w-[75%] flex gap-2 md:gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                     
-                    <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center mt-1 shadow-sm ${msg.sender === 'user' ? 'bg-itd-orange text-white' : 'bg-[#1c2b59] text-white'}`}>
-                      {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                    <div className={`w-6 h-6 md:w-8 md:h-8 rounded-full shrink-0 flex items-center justify-center mt-1 shadow-sm ${msg.sender === 'user' ? 'bg-itd-orange text-white' : 'bg-[#1c2b59] text-white'}`}>
+                      {msg.sender === 'user' ? <User className="w-3 h-3 md:w-4 md:h-4" /> : <Bot className="w-3 h-3 md:w-4 md:h-4" />}
                     </div>
                     
                     <div className="flex flex-col gap-2">
-                      <div className={`p-4 rounded-2xl shadow-sm text-[15px] leading-relaxed ${
+                      <div className={`p-3 md:p-4 rounded-2xl shadow-sm text-sm md:text-[15px] leading-relaxed ${
                         msg.sender === 'user' 
                           ? 'bg-itd-orange text-white rounded-tr-none' 
                           : 'bg-white border border-gray-200 text-gray-800 rounded-tl-none'
@@ -387,11 +387,11 @@ export default function AutoITR() {
                         {msg.fileAttachment && (
                           <div 
                             onClick={() => handleAttachmentClick(msg.fileAttachment)}
-                            className="mt-4 p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-between cursor-pointer hover:bg-gray-100 transition-colors"
+                            className="mt-3 md:mt-4 p-2 md:p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-between cursor-pointer hover:bg-gray-100 transition-colors"
                           >
                             <div className="flex items-center gap-3">
                               <div className={`w-8 h-8 rounded flex items-center justify-center ${msg.fileAttachment.type === 'pdf' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'}`}>
-                                {msg.fileAttachment.type === 'pdf' ? <FileText className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
+                                {msg.fileAttachment.type === 'pdf' ? <FileText className="w-3 h-3 md:w-4 md:h-4" /> : <ExternalLink className="w-3 h-3 md:w-4 md:h-4" />}
                               </div>
                               <div>
                                 <div className="text-sm font-bold text-gray-900">{msg.fileAttachment.name}</div>
@@ -432,7 +432,7 @@ export default function AutoITR() {
                 className="flex justify-start"
               >
                 <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center mt-1 shadow-sm bg-[#1c2b59] text-white">
+                  <div className="w-6 h-6 md:w-8 md:h-8 rounded-full shrink-0 flex items-center justify-center mt-1 shadow-sm bg-[#1c2b59] text-white">
                     <Bot className="w-4 h-4" />
                   </div>
                   <div className="p-4 rounded-2xl shadow-sm bg-white border border-gray-200 rounded-tl-none flex items-center gap-1 w-16 h-12">

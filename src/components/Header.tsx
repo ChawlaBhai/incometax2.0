@@ -14,13 +14,13 @@ export default function Header() {
             <img 
               src="https://www.incometax.gov.in/iec/foportal/themes/custom/itdbase/logo.svg" 
               alt="Income Tax Department Logo" 
-              className="h-14 md:h-16"
+              className="h-10 md:h-16"
             />
           </Link>
         </div>
 
         {/* Right Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-4 md:mt-0 text-[12px] md:text-[13px] font-medium text-gray-700">
+        <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mt-4 md:mt-0 text-[12px] md:text-[13px] font-medium text-gray-700">
           <MockLink className="hidden md:flex items-center gap-1 cursor-pointer hover:text-[#1b3281]">
             <Phone className="w-4 h-4" />
             <span>Call Us</span>

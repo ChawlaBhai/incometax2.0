@@ -44,12 +44,12 @@ export default function AisTimeline() {
 
   return (
     <ProtectedRoute>
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8 w-full">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-6 md:py-8 w-full">
         
         {/* Header */}
-        <div className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 flex items-center">
               Interactive AIS Timeline
               <div className="relative inline-block group/info ml-2">
                 <Info className="w-5 h-5 text-itd-orange cursor-pointer" />
@@ -58,43 +58,40 @@ export default function AisTimeline() {
                 </div>
               </div>
             </h1>
-            <p className="text-gray-500 mt-1">Review your financial footprint as reported by banks and institutions.</p>
+            <p className="text-sm md:text-base text-gray-500 mt-1">Review your financial footprint as reported by banks and institutions.</p>
           </div>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50">
-              <Download className="w-4 h-4" /> Export JSON/PDF
+          <div className="flex flex-wrap gap-2">
+            <button 
+              onClick={() => setFilterType('all')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${filterType === 'all' ? 'bg-[#1c2b59] text-white shadow-md' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+            >
+              All Data
+            </button>
+            <button 
+              onClick={() => setFilterType('pending')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${filterType === 'pending' ? 'bg-[#1c2b59] text-white shadow-md' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+            >
+              Pending Only
+              {pendingCount > 0 && (
+                <span className={`${filterType === 'pending' ? 'bg-white text-[#1c2b59]' : 'bg-red-500 text-white'} text-[10px] px-1.5 py-0.5 rounded-full`}>
+                  {pendingCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
 
-        {/* Filters and Search */}
-        <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-          <div className="relative w-full md:w-96">
-            <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-            <input 
-              type="text" 
-              placeholder="Search by entity, type, or amount..." 
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#1c2b59] outline-none"
-            />
-          </div>
-          <div className="flex gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+        {/* Load More Button (Top) */}
+        {monthsToShow < aisData.length && (
+          <div className="flex justify-center mb-10">
             <button 
-              onClick={() => setFilterType('all')}
-              className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${filterType === 'all' ? 'bg-[#1c2b59] text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
+              onClick={loadMoreMonths}
+              className="flex items-center gap-2 text-itd-blue font-semibold hover:bg-blue-50 px-6 py-2 rounded-full transition-colors border border-blue-100 shadow-sm bg-white"
             >
-              All Transactions
-            </button>
-            <button 
-              onClick={() => setFilterType('pending')}
-              className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${filterType === 'pending' ? 'bg-[#1c2b59] text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
-            >
-              Pending Only ({pendingCount})
-            </button>
-            <button className="whitespace-nowrap px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50">
-              <Filter className="w-4 h-4" /> Filters
+              <History className="w-4 h-4" /> Load Previous Months
             </button>
           </div>
-        </div>
+        )}
 
         {/* Timeline */}
         <div className="max-w-4xl mx-auto">
@@ -107,13 +104,13 @@ export default function AisTimeline() {
               <div key={groupIdx} className="mb-12">
                 
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="bg-gray-900 text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-md">
+                  <div className="bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs md:text-sm font-bold shadow-md">
                     {monthGroup.month}
                   </div>
                   <div className="h-px bg-gray-200 flex-1"></div>
                 </div>
 
-                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-gray-200 before:via-gray-200 before:to-transparent">
+                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-4 before:translate-x-[2px] md:before:ml-6 md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-gray-200 before:via-gray-200 before:to-transparent">
                   {monthGroup.items.map((item: any) => (
                     <motion.div 
                       key={item.id}
@@ -121,17 +118,17 @@ export default function AisTimeline() {
                       className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
                     >
                       {/* Timeline Dot */}
-                      <div className="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-white shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10">
-                        <div className={`w-4 h-4 rounded-full ${item.color}`}></div>
+                      <div className="flex items-center justify-center w-9 h-9 md:w-12 md:h-12 rounded-full border-2 md:border-4 border-white bg-white shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10">
+                        <div className={`w-3 h-3 md:w-4 md:h-4 rounded-full ${item.color}`}></div>
                       </div>
                       
                       {/* Card Content */}
                       <motion.div 
                         animate={animatingId === item.id ? { scale: 0.95, opacity: 0.8 } : { scale: 1, opacity: 1 }}
-                        className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white p-5 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow relative"
+                        className="w-[calc(100%-3rem)] md:w-[calc(50%-3rem)] bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow relative"
                       >
                         {/* Arrow connecting dot to card */}
-                        <div className="absolute top-5 -left-3 md:group-odd:-left-3 md:group-even:-right-3 md:group-even:left-auto w-3 h-3 bg-white border-t border-l md:group-even:border-l-0 md:group-even:border-r border-gray-200 transform -rotate-45 md:group-even:rotate-45"></div>
+                        <div className="absolute top-4 md:top-5 -left-2.5 md:group-odd:-left-3 md:group-even:-right-3 md:group-even:left-auto w-3 h-3 bg-white border-t border-l md:group-even:border-l-0 md:group-even:border-r border-gray-200 transform -rotate-45 md:group-even:rotate-45"></div>
                         
                         <div className="flex justify-between items-start mb-1">
                           <span className="text-xs font-bold text-gray-500 tracking-wider uppercase">{item.date}</span>

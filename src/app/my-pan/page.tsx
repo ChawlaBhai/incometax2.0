@@ -54,40 +54,40 @@ export default function MyPanHub() {
 
   return (
     <ProtectedRoute>
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8 w-full">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-6 md:py-8 w-full">
         
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">My PAN Hub</h1>
-            <span className="bg-[#1c2b59] text-white px-3 py-1 rounded text-sm font-bold tracking-widest">{pan}</span>
+        <div className="mb-6 md:mb-8">
+          <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3 mb-2">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">My PAN Hub</h1>
+            <span className="bg-[#1c2b59] text-white px-2 py-0.5 md:px-3 md:py-1 rounded text-xs md:text-sm font-bold tracking-widest w-fit">{pan}</span>
           </div>
-          <p className="text-gray-500 max-w-2xl">
+          <p className="text-sm md:text-base text-gray-500 max-w-2xl">
             Complete visibility of where your Permanent Account Number is being used across the financial ecosystem. 
             Protect your identity from fraudulent loans or unauthorized access.
           </p>
         </div>
 
         {/* Custom Tabs */}
-        <div className="flex space-x-1 mb-6 bg-gray-200 p-1 rounded-xl max-w-xl">
+        <div className="flex overflow-x-auto no-scrollbar space-x-1 mb-6 bg-gray-200 p-1 rounded-xl w-full">
           <button 
             onClick={() => setActiveTab('connections')}
-            className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors ${activeTab === 'connections' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`whitespace-nowrap flex-1 min-w-[140px] md:min-w-0 py-2 px-3 md:px-4 rounded-lg text-xs md:text-sm font-medium transition-colors ${activeTab === 'connections' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >
             Active Connections
           </button>
           <button 
             onClick={() => setActiveTab('activity')}
-            className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors ${activeTab === 'activity' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`whitespace-nowrap flex-1 min-w-[120px] md:min-w-0 py-2 px-3 md:px-4 rounded-lg text-xs md:text-sm font-medium transition-colors ${activeTab === 'activity' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >
             Activity Log
           </button>
           <button 
             onClick={() => setActiveTab('security')}
-            className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 ${activeTab === 'security' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`whitespace-nowrap flex-1 min-w-[160px] md:min-w-0 py-2 px-3 md:px-4 rounded-lg text-xs md:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 md:gap-2 ${activeTab === 'security' ? 'bg-white text-[#1c2b59] shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
           >
             Security & Disputes
             {disputes.length > 0 && (
-              <span className="bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">{disputes.length}</span>
+              <span className="bg-red-500 text-white text-[10px] w-4 h-4 md:w-5 md:h-5 flex items-center justify-center rounded-full">{disputes.length}</span>
             )}
           </button>
         </div>
@@ -97,10 +97,10 @@ export default function MyPanHub() {
           
           {/* CONNECTIONS TAB */}
           {activeTab === 'connections' && (
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-lg font-bold text-gray-900">Linked Financial Entities ({connections.length})</h3>
-                <button className="text-sm text-itd-blue font-medium hover:underline">Download Report</button>
+            <div className="p-4 md:p-6">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-3">
+                <h3 className="text-base md:text-lg font-bold text-gray-900">Linked Financial Entities ({connections.length})</h3>
+                <button className="text-xs md:text-sm text-itd-blue font-medium hover:underline self-start sm:self-auto">Download Report</button>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

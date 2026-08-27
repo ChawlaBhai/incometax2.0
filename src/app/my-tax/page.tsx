@@ -67,7 +67,7 @@ export default function MyTax() {
         
         <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 flex items-center gap-2">
               Live Tax Ledger
               <div className="relative inline-block group/info ml-2">
                 <Info className="w-5 h-5 text-itd-orange cursor-pointer" />
@@ -76,7 +76,7 @@ export default function MyTax() {
                 </div>
               </div>
             </h1>
-            <p className="text-gray-500 mt-1">Real-time tracking of TDS, TCS, and Advance Tax for FY 2026-27</p>
+            <p className="text-sm md:text-base text-gray-500 mt-1">Real-time tracking of TDS, TCS, and Advance Tax for FY 2026-27</p>
           </div>
           <button className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-gray-50 shadow-sm transition-colors">
             <Download className="w-4 h-4" /> Download 26AS Equivalent
@@ -86,7 +86,7 @@ export default function MyTax() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
             <div className="text-gray-500 text-sm font-bold tracking-wide uppercase mb-4">Total Tax Paid</div>
-            <div className="text-4xl font-bold text-gray-900 mb-2">₹5,90,000</div>
+            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">₹5,90,000</div>
             <div className="text-sm text-gray-500 flex items-center mt-4">
               <ArrowUpRight className="w-4 h-4 text-green-500 mr-1" />
               <span className="text-green-600 font-medium">+12%</span> vs last year
@@ -95,7 +95,7 @@ export default function MyTax() {
           
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
             <div className="text-gray-500 text-sm font-bold tracking-wide uppercase mb-4">Unmatched Entries</div>
-            <div className="text-4xl font-bold text-red-600 mb-2">1</div>
+            <div className="text-3xl md:text-4xl font-bold text-red-600 mb-2">1</div>
             <div className="text-sm text-gray-500 flex items-center mt-4">
               <AlertCircle className="w-4 h-4 text-red-500 mr-1" />
               Action required to avoid notices
@@ -104,7 +104,7 @@ export default function MyTax() {
 
           <div className="bg-green-50 p-6 rounded-2xl shadow-sm border border-green-200">
             <div className="text-green-800 text-sm font-bold tracking-wide uppercase mb-4">Current Status</div>
-            <div className="text-2xl font-bold text-green-900 mb-1">Excess Tax Paid</div>
+            <div className="text-xl md:text-2xl font-bold text-green-900 mb-1">Excess Tax Paid</div>
             <div className="text-lg text-green-700">Expected Refund: ₹15,000</div>
             <button 
               onClick={() => handleViewCalc({ deductor: 'Government of India', section: 'Refund', amount: '₹15,000', tds: '₹15,000' })}
