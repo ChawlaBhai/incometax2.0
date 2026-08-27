@@ -14,7 +14,9 @@ export default function AisTimeline() {
   
   // Filter and Load More states
   const [filterType, setFilterType] = useState<'all' | 'pending'>('all');
-  const [monthsToShow, setMonthsToShow] = useState(2); // Show 2 months initially
+  const [monthsToShow, setMonthsToShow] = useState(2);
+
+  const loadMoreMonths = () => setMonthsToShow(prev => prev + 2); // Show 2 months initially
 
   const handleAction = (id: number, status: string) => {
     setAnimatingId(id);
