@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/next";
 
 import { AppProvider } from "@/context/AppContext";
 
@@ -25,6 +26,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </AppProvider>
+        <Analytics />
       </body>
     </html>
   );
